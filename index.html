@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Loann — Senior Data & AI Engineer. Building intelligent data systems and AI solutions.">
+  <meta name="author" content="Loann">
+  <meta property="og:title" content="Loann | Data & AI Engineer">
+  <meta property="og:description" content="Senior Data & AI Engineer. Building intelligent data systems and AI solutions.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Loann | Data & AI Engineer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== LOADER ========== -->
+  <div id="loader" class="loader">
+    <div class="loader__logo gradient-text">L<span style="opacity:0.5">.</span></div>
+    <div class="loader__bar"><div class="loader__bar-fill"></div></div>
+    <span class="loader__text font-mono" data-i18n="loader.text">Initializing...</span>
+  </div>
+
+  <!-- ========== CUSTOM CURSOR ========== -->
+  <div id="cursor" class="custom-cursor"></div>
+  <div id="cursor-follower" class="cursor-follower"></div>
+
+  <!-- ========== MATRIX RAIN (Easter Egg) ========== -->
+  <canvas id="matrix-canvas" class="matrix-canvas"></canvas>
+
+  <!-- ================================================================
+       WORLD PRO
+       ================================================================ -->
+  <div id="world-pro" class="world world--active" data-world="pro">
+
+    <!-- NAVBAR PRO -->
+    <nav id="navbar" class="navbar">
+      <div class="navbar__container">
+        <a href="#" class="navbar__logo" id="logo-home"><span class="gradient-text">L</span><span class="navbar__logo-dot"></span></a>
+        <ul class="navbar__links" id="nav-links">
+          <li><a href="#about" class="navbar__link" data-section="about" data-i18n="nav.about">About</a></li>
+          <li><a href="#skills" class="navbar__link" data-section="skills" data-i18n="nav.skills">Skills</a></li>
+          <li><a href="#projects" class="navbar__link" data-section="projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#experience" class="navbar__link" data-section="experience" data-i18n="nav.experience">Experience</a></li>
+          <li><a href="#contact" class="navbar__link" data-section="contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+        <div class="navbar__actions">
+          <button id="lang-toggle" class="navbar__lang-btn font-mono" aria-label="Toggle language">EN</button>
+          <button id="theme-toggle" class="navbar__theme-btn" aria-label="Toggle theme">
+            <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button id="nav-hamburger" class="navbar__hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+      <div class="navbar__mobile-overlay" id="mobile-overlay">
+        <a href="#about" class="navbar__link" data-i18n="nav.about">About</a>
+        <a href="#skills" class="navbar__link" data-i18n="nav.skills">Skills</a>
+        <a href="#projects" class="navbar__link" data-i18n="nav.projects">Projects</a>
+        <a href="#experience" class="navbar__link" data-i18n="nav.experience">Experience</a>
+        <a href="#contact" class="navbar__link" data-i18n="nav.contact">Contact</a>
+      </div>
+    </nav>
+
+    <main>
+
+      <!-- ===== HERO PRO — TERMINAL ===== -->
+      <section id="hero" class="hero">
+        <canvas id="neural-canvas" class="hero__canvas"></canvas>
+        <div class="hero__overlay"></div>
+        <div class="hero__content">
+          <div class="hero__badge" id="status-badge" data-status="freelance">
+            <span class="hero__badge-dot"></span>
+            <span class="hero__badge-text font-mono" id="status-text" data-i18n="hero.badge">In position — Open to opportunities</span>
+          </div>
+          <h1>
+            <span class="hero__greeting" data-i18n="hero.greeting">Hello, I'm</span>
+            <span class="hero__name gradient-text">Loann</span>
+          </h1>
+
+          <!-- INTERACTIVE TERMINAL -->
+          <div class="terminal" id="terminal">
+            <div class="terminal__bar">
+              <span class="terminal__dot terminal__dot--red"></span>
+              <span class="terminal__dot terminal__dot--yellow"></span>
+              <span class="terminal__dot terminal__dot--green"></span>
+              <span class="terminal__bar-title font-mono">loann@portfolio ~ </span>
+            </div>
+            <div class="terminal__body" id="terminal-output">
+              <div class="terminal__line"><span class="terminal__text font-mono terminal__text--highlight" data-i18n="terminal.welcome">Available commands:</span></div>
+              <div class="terminal__chips">
+                <button class="terminal__chip font-mono" data-cmd="help">help</button>
+                <button class="terminal__chip font-mono" data-cmd="about">about</button>
+                <button class="terminal__chip font-mono" data-cmd="skills">skills</button>
+                <button class="terminal__chip font-mono" data-cmd="projects">projects</button>
+                <button class="terminal__chip font-mono" data-cmd="experience">experience</button>
+                <button class="terminal__chip font-mono" data-cmd="contact">contact</button>
+                <button class="terminal__chip font-mono" data-cmd="clear">clear</button>
+              </div>
+            </div>
+            <div class="terminal__input-line">
+              <span class="terminal__prompt font-mono">$ </span>
+              <input type="text" id="terminal-input" class="terminal__input font-mono" autocomplete="off" spellcheck="false" placeholder="Type a command...">
+            </div>
+          </div>
+
+          <div class="hero__scroll">
+            <div class="hero__mouse"><div class="hero__mouse-wheel"></div></div>
+            <span class="hero__scroll-text font-mono" data-i18n="hero.scroll">Scroll to explore</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ABOUT ===== -->
+      <section id="about" class="section about">
+        <div class="container">
+          <div class="section__header reveal-fade">
+            <span class="section__number font-mono">01</span>
+            <h2 class="section__title" data-i18n="about.title">About Me</h2>
+            <div class="section__line"></div>
+          </div>
+          <div class="about__grid">
+            <div class="about__photo-wrapper reveal-left">
+              <div class="about__photo">
+                <img src="assets/images/profil.jpg" alt="Loann Bourdier" class="about__photo-img" />
+                <div class="about__photo-border"></div>
+              </div>
+            </div>
+            <div class="about__content reveal-right">
+              <p class="about__text" data-i18n-html="about.text"><strong>Data & AI Engineer</strong> with hands-on experience across <strong>4 sectors</strong> — sports analytics, banking security, military healthcare, and digital tourism. Currently pursuing a <strong>Master's in Big Data & AI</strong> at Sup de Vinci while building <strong>data pipelines</strong> and <strong>ML solutions</strong> at My Destination (Bordeaux).</p>
+              <div class="about__stats reveal-stagger">
+                <div class="stat-card"><span class="stat-card__number" data-target="3">0</span><span class="stat-card__suffix">+</span><span class="stat-card__label" data-i18n="about.stat1">Years in Tech</span></div>
+                <div class="stat-card"><span class="stat-card__number" data-target="10">0</span><span class="stat-card__suffix">+</span><span class="stat-card__label" data-i18n="about.stat2">Projects Delivered</span></div>
+                <div class="stat-card"><span class="stat-card__number" data-target="3">0</span><span class="stat-card__suffix"></span><span class="stat-card__label" data-i18n="about.stat3">Diplomas</span></div>
+                <div class="stat-card"><span class="stat-card__number" data-target="4">0</span><span class="stat-card__suffix"></span><span class="stat-card__label" data-i18n="about.stat4">Sectors</span></div>
+              </div>
+              <a href="cv.html" class="btn btn--primary btn--sm" data-i18n="about.cv">Download CV</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== DATA PIPELINE (NEW) ===== -->
+      <section id="pipeline" class="section pipeline">
+        <div class="container">
+          <div class="section__header reveal-fade">
+            <span class="section__number font-mono">02</span>
+            <h2 class="section__title" data-i18n="pipeline.title">What I Do</h2>
+            <div class="section__line"></div>
+          </div>
+          <div class="pipeline__grid reveal-up" id="pipeline-track">
+            <div class="pipeline__card" data-step="0">
+              <span class="pipeline__step font-mono">01</span>
+              <div class="pipeline__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+              <span class="pipeline__label" data-i18n="pipeline.s1">Raw Data</span>
+            </div>
+            <div class="pipeline__card" data-step="1">
+              <span class="pipeline__step font-mono">02</span>
+              <div class="pipeline__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="3"/></svg></div>
+              <span class="pipeline__label" data-i18n="pipeline.s2">Ingestion</span>
+            </div>
+            <div class="pipeline__card" data-step="2">
+              <span class="pipeline__step font-mono">03</span>
+              <div class="pipeline__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+              <span class="pipeline__label" data-i18n="pipeline.s3">Transform</span>
+            </div>
+            <div class="pipeline__card" data-step="3">
+              <span class="pipeline__step font-mono">04</span>
+              <div class="pipeline__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a4 4 0 0 1 4 4c0 1.95-1.4 3.58-3.25 3.93L12 22"/><path d="M8 6a4 4 0 0 1 8 0"/></svg></div>
+              <span class="pipeline__label" data-i18n="pipeline.s4">ML Model</span>
+            </div>
+            <div class="pipeline__card" data-step="4">
+              <span class="pipeline__step font-mono">05</span>
+              <div class="pipeline__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+              <span class="pipeline__label" data-i18n="pipeline.s5">Insights</span>
+            </div>
+            <div class="pipeline__card" data-step="5">
+              <span class="pipeline__step font-mono">06</span>
+              <div class="pipeline__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
+              <span class="pipeline__label" data-i18n="pipeline.s6">Dashboard</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SKILLS ===== -->
+      <section id="skills" class="section skills">
+        <div class="container">
+          <div class="section__header reveal-fade">
+            <span class="section__number font-mono">03</span>
+            <h2 class="section__title" data-i18n="skills.title">Skills & Expertise</h2>
+            <div class="section__line"></div>
+          </div>
+          <div class="skills__grid">
+            <div class="skills__radar reveal-up"><canvas id="radar-chart" width="450" height="450"></canvas></div>
+            <div class="skills__categories reveal-stagger">
+              <div class="skill-category"><div class="skill-category__header"><span class="skill-category__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span><h3 data-i18n="skills.cat1">Data Engineering</h3><span class="skill-category__level font-mono">Advanced</span></div><div class="skill-category__tags"><span class="skill-tag">Python</span><span class="skill-tag">SQL</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">dbt</span><span class="skill-tag">DuckDB</span><span class="skill-tag">Polars</span><span class="skill-tag">Pandas</span><span class="skill-tag">Airflow</span></div><div class="skill-category__bar"><div class="skill-category__bar-fill" data-width="75"></div></div></div>
+              <div class="skill-category"><div class="skill-category__header"><span class="skill-category__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4c0 1.95-1.4 3.58-3.25 3.93L12 22"/><path d="M8 6a4 4 0 0 1 8 0"/></svg></span><h3 data-i18n="skills.cat2">Machine Learning / AI</h3><span class="skill-category__level font-mono">Intermediate</span></div><div class="skill-category__tags"><span class="skill-tag">scikit-learn</span><span class="skill-tag">XGBoost</span><span class="skill-tag">LightGBM</span><span class="skill-tag">PyTorch</span><span class="skill-tag">OpenVINO</span><span class="skill-tag">MLflow</span></div><div class="skill-category__bar"><div class="skill-category__bar-fill" data-width="55"></div></div></div>
+              <div class="skill-category"><div class="skill-category__header"><span class="skill-category__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3 data-i18n="skills.cat3">LLM & GenAI</h3><span class="skill-category__level font-mono">Intermediate</span></div><div class="skill-category__tags"><span class="skill-tag">LangChain</span><span class="skill-tag">LangGraph</span><span class="skill-tag">RAG</span><span class="skill-tag">ChromaDB</span><span class="skill-tag">Qdrant</span><span class="skill-tag">Ollama</span><span class="skill-tag">OpenAI</span><span class="skill-tag">Anthropic</span></div><div class="skill-category__bar"><div class="skill-category__bar-fill" data-width="60"></div></div></div>
+              <div class="skill-category"><div class="skill-category__header"><span class="skill-category__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span><h3 data-i18n="skills.cat4">DevOps & Cloud</h3><span class="skill-category__level font-mono">Beginner</span></div><div class="skill-category__tags"><span class="skill-tag">Docker</span><span class="skill-tag">Linux</span></div><div class="skill-category__bar"><div class="skill-category__bar-fill" data-width="40"></div></div></div>
+              <div class="skill-category"><div class="skill-category__header"><span class="skill-category__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><h3 data-i18n="skills.cat6">Software Engineering</h3><span class="skill-category__level font-mono">Advanced</span></div><div class="skill-category__tags"><span class="skill-tag">Git</span><span class="skill-tag">FastAPI</span><span class="skill-tag">React</span><span class="skill-tag">TypeScript</span><span class="skill-tag">Testing</span><span class="skill-tag">Ruff</span></div><div class="skill-category__bar"><div class="skill-category__bar-fill" data-width="85"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PROJECTS ===== -->
+      <section id="projects" class="section projects">
+        <div class="container">
+          <div class="section__header reveal-fade">
+            <span class="section__number font-mono">04</span>
+            <h2 class="section__title" data-i18n="projects.title">Featured Projects</h2>
+            <div class="section__line"></div>
+          </div>
+          <div class="projects__filters reveal-up">
+            <button class="filter-btn filter-btn--active" data-filter="all" data-i18n="projects.all">All</button>
+            <button class="filter-btn" data-filter="fullstack" data-i18n="projects.fullstack">Full Stack</button>
+            <button class="filter-btn" data-filter="pro" data-i18n="projects.pro">Professional</button>
+            <button class="filter-btn" data-filter="ml-ai" data-i18n="projects.mlai">ML / AI</button>
+          </div>
+          <div class="projects__grid">
+            <!-- InvestAI -->
+            <article class="project-card reveal-up" data-category="fullstack" data-tilt data-case-study="investai">
+              <div class="project-card__image"><img src="assets/images/investai.png" alt="InvestAI Platform" loading="lazy"/><div class="project-card__overlay"><a href="https://github.com/Loannb8733/InvestAI" target="_blank" rel="noopener" class="project-card__link">GitHub</a><button class="project-card__link project-card__case-btn" data-i18n="projects.caseStudy">Case Study</button></div></div>
+              <div class="project-card__content"><div class="project-card__tags"><span class="tag tag--blue">Python</span><span class="tag tag--purple">FastAPI</span><span class="tag tag--cyan">React</span><span class="tag tag--green">Docker</span></div><h3 class="project-card__title">InvestAI</h3><p class="project-card__description" data-i18n="projects.investai.desc">AI-powered multi-asset investment platform with predictive analytics, real-time portfolio tracking, and automated reporting.</p></div>
+            </article>
+            <!-- Budget App -->
+            <article class="project-card reveal-up" data-category="fullstack" data-tilt data-case-study="budget">
+              <div class="project-card__image"><img src="assets/images/budget.png" alt="Budget App Dashboard" loading="lazy"/><div class="project-card__overlay"><a href="https://github.com/Loannb8733/budget-app" target="_blank" rel="noopener" class="project-card__link">GitHub</a><button class="project-card__link project-card__case-btn" data-i18n="projects.caseStudy">Case Study</button></div></div>
+              <div class="project-card__content"><div class="project-card__tags"><span class="tag tag--blue">Python</span><span class="tag tag--purple">React</span><span class="tag tag--green">Docker</span></div><h3 class="project-card__title">Budget App</h3><p class="project-card__description" data-i18n="projects.budget.desc">Personal budget management application with expense tracking and category analytics.</p></div>
+            </article>
+            <!-- Thumalien -->
+            <article class="project-card reveal-up" data-category="ml-ai" data-tilt data-case-study="thumalien">
+              <div class="project-card__image"><img src="assets/images/thumalien.png" alt="Thumalien Dashboard" loading="lazy"/><div class="project-card__overlay"><a href="https://github.com/Loannb8733/Thumalien" target="_blank" rel="noopener" class="project-card__link">GitHub</a><button class="project-card__link project-card__case-btn" data-i18n="projects.caseStudy">Case Study</button></div></div>
+              <div class="project-card__content"><div class="project-card__tags"><span class="tag tag--blue">Python</span><span class="tag tag--purple">XLM-RoBERTa</span><span class="tag tag--cyan">pgvector</span><span class="tag tag--green">Streamlit</span></div><h3 class="project-card__title">Thumalien</h3><p class="project-card__description" data-i18n="projects.thumalien.desc">Fake news detection on Bluesky with emotional analysis, NLP classification (XLM-RoBERTa) and Green IT tracking.</p></div>
+            </article>
+            <!-- AIA Code -->
+            <article class="project-card reveal-up" data-category="pro" data-tilt data-case-study="aiacode">
+              <div class="project-card__image"><div class="project-card__image-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3v18h18"/><polyline points="18 17 12 11 8 15 3 10"/><circle cx="18" cy="17" r="1.5"/><circle cx="12" cy="11" r="1.5"/><circle cx="8" cy="15" r="1.5"/></svg></div><div class="project-card__overlay"><span class="project-card__link project-card__proprietary" data-i18n="projects.proprietary">Proprietary</span><button class="project-card__link project-card__case-btn" data-i18n="projects.caseStudy">Case Study</button></div></div>
+              <div class="project-card__content"><div class="project-card__tags"><span class="tag tag--blue">Python</span><span class="tag tag--purple">Flask</span><span class="tag tag--cyan">SQL</span><span class="tag tag--green">Statistics</span></div><h3 class="project-card__title">AIA Code</h3><p class="project-card__description" data-i18n="projects.aiacode.desc">Statistical analysis software for professional rugby teams — automated BI reports and performance indicators.</p></div>
+            </article>
+            <!-- PositivIA -->
+            <article class="project-card reveal-up" data-category="pro" data-tilt data-case-study="positivia">
+              <div class="project-card__image"><div class="project-card__image-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L9 9H2l6 4.5L5.5 21 12 16.5 18.5 21 16 13.5 22 9h-7z"/></svg></div><div class="project-card__overlay"><span class="project-card__link project-card__proprietary" data-i18n="projects.proprietary">Proprietary</span><button class="project-card__link project-card__case-btn" data-i18n="projects.caseStudy">Case Study</button></div></div>
+              <div class="project-card__content"><div class="project-card__tags"><span class="tag tag--blue">Python</span><span class="tag tag--purple">LLM</span><span class="tag tag--cyan">API</span><span class="tag tag--green">NLP</span></div><h3 class="project-card__title">PositivIA</h3><p class="project-card__description" data-i18n="projects.positivia.desc">AI-powered tool helping users generate engaging social media posts with intelligent content suggestions and tone adaptation.</p></div>
+            </article>
+            <!-- Reporting Dashboard -->
+            <article class="project-card reveal-up" data-category="pro" data-tilt data-case-study="reporting">
+              <div class="project-card__image"><div class="project-card__image-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 17V11"/><path d="M12 17V7"/><path d="M16 17V13"/></svg></div><div class="project-card__overlay"><span class="project-card__link project-card__proprietary" data-i18n="projects.proprietary">Proprietary</span><button class="project-card__link project-card__case-btn" data-i18n="projects.caseStudy">Case Study</button></div></div>
+              <div class="project-card__content"><div class="project-card__tags"><span class="tag tag--blue">Python</span><span class="tag tag--purple">Data Viz</span><span class="tag tag--cyan">API</span><span class="tag tag--green">Analytics</span></div><h3 class="project-card__title">Reporting Dashboard</h3><p class="project-card__description" data-i18n="projects.reporting.desc">Client-facing analytics dashboard providing real-time social media performance metrics, engagement tracking and automated reporting.</p></div>
+            </article>
+            <!-- ASBAD87 -->
+            <article class="project-card reveal-up" data-category="fullstack" data-tilt>
+              <div class="project-card__image"><img src="assets/images/asbad87.png" alt="ASBAD87 current website" loading="lazy"/><div class="project-card__overlay"><a href="https://asbad87.com/" target="_blank" rel="noopener" class="project-card__link" data-i18n="projects.currentSite">Current Site</a><span class="project-card__link" data-i18n="projects.soon">Coming Soon</span></div></div>
+              <div class="project-card__content"><div class="project-card__tags"><span class="tag tag--blue">React</span><span class="tag tag--purple">TypeScript</span><span class="tag tag--cyan">Node.js</span></div><h3 class="project-card__title">ASBAD87</h3><p class="project-card__description" data-i18n="projects.asbad87.desc">Full redesign of a badminton club website — modern UI, member management and online registration.</p></div>
+            </article>
+          </div>
+          <div class="projects__show-more reveal-fade">
+            <button class="btn btn--outline" id="projects-toggle" data-i18n="projects.showMore">Show more</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CASE STUDY MODAL ===== -->
+      <div id="case-study-modal" class="modal" style="display:none">
+        <div class="modal__backdrop" id="modal-backdrop"></div>
+        <div class="modal__content">
+          <button class="modal__close" id="modal-close">&times;</button>
+          <div id="modal-body"></div>
+        </div>
+      </div>
+
+      <!-- ===== EXPERIENCE ===== -->
+      <section id="experience" class="section experience">
+        <div class="container">
+          <div class="section__header reveal-fade">
+            <span class="section__number font-mono">05</span>
+            <h2 class="section__title" data-i18n="experience.title">Experience</h2>
+            <div class="section__line"></div>
+          </div>
+          <div class="timeline">
+            <div class="timeline__line"></div>
+            <div class="timeline__item timeline__item--left reveal-left"><div class="timeline__dot"><div class="timeline__dot-pulse"></div></div><div class="timeline__card"><span class="timeline__date font-mono">Oct. 2025 — Present</span><h3 class="timeline__role" data-i18n="exp.role1">Data & AI Engineer</h3><span class="timeline__company" data-i18n="exp.company1">My Destination — Bordeaux</span><p class="timeline__description" data-i18n="exp.desc1">Design and implementation of AI-powered data solutions for the digital tourism sector. Building data pipelines and deploying ML models.</p><div class="timeline__tags"><span class="tag tag--blue">Python</span><span class="tag tag--purple">Data & AI</span><span class="tag tag--green">Docker</span></div></div></div>
+            <div class="timeline__item timeline__item--right reveal-right"><div class="timeline__dot"><div class="timeline__dot-pulse"></div></div><div class="timeline__card"><span class="timeline__date font-mono">Sept. 2022 — Sept. 2023</span><h3 class="timeline__role" data-i18n="exp.role2">Full Stack Developer</h3><span class="timeline__company" data-i18n="exp.company2">AIA Sports — Bidart</span><p class="timeline__description" data-i18n="exp.desc2">Development of statistical software for professional rugby teams (BI reports, performance indicators). Built Power BI dashboards and automated statistical computations.</p><div class="timeline__tags"><span class="tag tag--blue">Full Stack</span><span class="tag tag--purple">Power BI</span><span class="tag tag--green">Statistics</span></div></div></div>
+            <div class="timeline__item timeline__item--left reveal-left"><div class="timeline__dot"><div class="timeline__dot-pulse"></div></div><div class="timeline__card"><span class="timeline__date font-mono">May 2022 — Jul. 2022</span><h3 class="timeline__role" data-i18n="exp.role3">C# / SQL Developer</h3><span class="timeline__company" data-i18n="exp.company3">Crédit Agricole — Limoges</span><p class="timeline__description" data-i18n="exp.desc3">Implementation of encryption and security measures for sensitive banking data. Database management and structuring.</p><div class="timeline__tags"><span class="tag tag--blue">C#</span><span class="tag tag--purple">SQL</span><span class="tag tag--green">Security</span></div></div></div>
+            <div class="timeline__item timeline__item--right reveal-right"><div class="timeline__dot"><div class="timeline__dot-pulse"></div></div><div class="timeline__card"><span class="timeline__date font-mono">May 2021 — Jul. 2021</span><h3 class="timeline__role" data-i18n="exp.role4">C++ Developer</h3><span class="timeline__company" data-i18n="exp.company4">Hôpital des Armées Laveran — Marseille</span><p class="timeline__description" data-i18n="exp.desc4">Development of a secure application for a clean station, ensuring data confidentiality in a military medical environment.</p><div class="timeline__tags"><span class="tag tag--blue">C++</span><span class="tag tag--purple">Security</span><span class="tag tag--green">Healthcare</span></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== GITHUB STATS ===== -->
+      <section id="github" class="section github-stats">
+        <div class="container">
+          <div class="section__header reveal-fade">
+            <span class="section__number font-mono">06</span>
+            <h2 class="section__title" data-i18n="github.title">GitHub Activity</h2>
+            <div class="section__line"></div>
+          </div>
+          <div class="github-stats__grid reveal-stagger">
+            <div class="github-stat-card"><span class="github-stat-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span><span class="github-stat-card__number" data-target="0" data-github="repos">0</span><span class="github-stat-card__label" data-i18n="github.repos">Public Repos</span></div>
+            <div class="github-stat-card"><span class="github-stat-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="github-stat-card__number" data-target="0" data-github="stars">0</span><span class="github-stat-card__label" data-i18n="github.stars">Stars Earned</span></div>
+            <div class="github-stat-card"><span class="github-stat-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18V6a5 5 0 0 1 10 0v12"/><path d="M5 15h4"/><path d="M15 15h4"/></svg></span><span class="github-stat-card__number" data-target="0" data-github="contributions">0</span><span class="github-stat-card__label" data-i18n="github.forks">Forks</span></div>
+          </div>
+          <div class="contribution-graph reveal-up" id="contribution-graph"></div>
+        </div>
+      </section>
+
+      <!-- ===== CONTACT ===== -->
+      <section id="contact" class="section contact">
+        <div class="container">
+          <div class="section__header reveal-fade">
+            <span class="section__number font-mono">07</span>
+            <h2 class="section__title" data-i18n="contact.title">Get in Touch</h2>
+            <div class="section__line"></div>
+          </div>
+          <div class="contact__grid">
+            <div class="contact__info reveal-left">
+              <p class="contact__tagline" data-i18n="contact.tagline">Let's build something amazing together.</p>
+              <div class="contact__links">
+                <a href="mailto:loann.bourdier@yahoo.fr" class="contact__link"><span class="contact__link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span><span>loann.bourdier@yahoo.fr</span></a>
+                <a href="https://github.com/Loannb8733" target="_blank" rel="noopener" class="contact__link"><span class="contact__link-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></span><span>github.com/Loannb8733</span></a>
+                <a href="https://www.linkedin.com/in/loann-bourdier-1937571b8" target="_blank" rel="noopener" class="contact__link"><span class="contact__link-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span><span>LinkedIn</span></a>
+              </div>
+            </div>
+            <form id="contact-form" class="contact__form reveal-right" novalidate>
+              <div class="form-group"><input type="text" id="name" name="name" required placeholder=" " autocomplete="name"><label for="name" data-i18n="contact.name">Your Name</label><span class="form-group__line"></span><span class="form-group__error" id="name-error"></span></div>
+              <div class="form-group"><input type="email" id="email" name="email" required placeholder=" " autocomplete="email"><label for="email" data-i18n="contact.email">Your Email</label><span class="form-group__line"></span><span class="form-group__error" id="email-error"></span></div>
+              <div class="form-group"><textarea id="message" name="message" rows="5" required placeholder=" "></textarea><label for="message" data-i18n="contact.message">Your Message</label><span class="form-group__line"></span><span class="form-group__error" id="message-error"></span></div>
+              <button type="submit" class="btn btn--primary btn--full"><span class="btn__text" data-i18n="contact.send">Send Message</span><span class="btn__loading"><div class="spinner"></div></span><span class="btn__success" data-i18n="contact.sent">Sent!</span></button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <span class="footer__logo gradient-text">Loann</span>
+        <p class="footer__text" data-i18n="footer.text">Designed & built with passion.</p>
+        <div class="footer__social">
+          <a href="https://github.com/Loannb8733" target="_blank" rel="noopener" class="footer__social-link" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+          <a href="https://www.linkedin.com/in/loann-bourdier-1937571b8" target="_blank" rel="noopener" class="footer__social-link" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a href="mailto:loann.bourdier@yahoo.fr" class="footer__social-link" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+        </div>
+        <p class="footer__copyright font-mono">&copy; 2026 Loann. All rights reserved.</p>
+      </div>
+    </footer>
+
+  </div><!-- /world-pro -->
+
+  <!-- Keyboard shortcuts button -->
+  <button class="shortcuts-btn" id="shortcuts-btn" aria-label="Keyboard shortcuts">?</button>
+
+  <!-- Keyboard shortcuts modal -->
+  <div class="shortcuts-modal" id="shortcuts-modal">
+    <div class="shortcuts-modal__backdrop" onclick="toggleShortcutsModal()"></div>
+    <div class="shortcuts-modal__content">
+      <div class="shortcuts-modal__header">
+        <h3 class="shortcuts-modal__title" data-i18n="shortcuts.title">Keyboard Shortcuts</h3>
+        <button class="shortcuts-modal__close" onclick="toggleShortcutsModal()">&times;</button>
+      </div>
+      <div class="shortcuts-modal__body">
+        <div class="shortcuts-modal__group">
+          <h4 data-i18n="shortcuts.navigation">Navigation</h4>
+          <div class="shortcut-row"><kbd>1</kbd><span data-i18n="shortcuts.about">About</span></div>
+          <div class="shortcut-row"><kbd>2</kbd><span data-i18n="shortcuts.pipeline">What I Do</span></div>
+          <div class="shortcut-row"><kbd>3</kbd><span data-i18n="shortcuts.skills">Skills</span></div>
+          <div class="shortcut-row"><kbd>4</kbd><span data-i18n="shortcuts.projects">Projects</span></div>
+          <div class="shortcut-row"><kbd>5</kbd><span data-i18n="shortcuts.experience">Experience</span></div>
+          <div class="shortcut-row"><kbd>6</kbd><span>GitHub</span></div>
+          <div class="shortcut-row"><kbd>7</kbd><span>Contact</span></div>
+        </div>
+        <div class="shortcuts-modal__group">
+          <h4 data-i18n="shortcuts.actions">Actions</h4>
+          <div class="shortcut-row"><kbd>T</kbd><span data-i18n="shortcuts.theme">Toggle theme</span></div>
+          <div class="shortcut-row"><kbd>L</kbd><span data-i18n="shortcuts.lang">Toggle language</span></div>
+          <div class="shortcut-row"><kbd>?</kbd><span data-i18n="shortcuts.help">This help</span></div>
+          <div class="shortcut-row"><kbd>Esc</kbd><span data-i18n="shortcuts.close">Close modal</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
